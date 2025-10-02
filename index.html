@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dolcera - Healthy Bakery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main-color: #f7c9d8;
+      --accent-color: #fffaf5;
+      --secondary-color: #f3e5d8;
+      --text-color: #4a2c2a;
+      --button-color: #e27d60;
+      --button-hover: #ff9a85;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--accent-color);
+      color: var(--text-color);
+    }
+
+    header {
+      background-color: var(--main-color);
+      padding: 1em 2em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .logo-img { height: 60px; }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .hero {
+      background: linear-gradient(to right, #ffe3ec, #f7c9d8);
+      text-align: center;
+      padding: 4em 2em;
+    }
+
+    .hero h2 { font-size: 3em; font-family: 'Pacifico', cursive; }
+
+    .btn {
+      margin-top: 1em;
+      padding: 0.8em 1.5em;
+      background-color: var(--button-color);
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn:hover { background-color: var(--button-hover); }
+
+    .products {
+      padding: 4em 2em;
+      text-align: center;
+      background-color: #fffaf5;
+    }
+    .products h2 { font-family: 'Pacifico', cursive; }
+
+    .product-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2em;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 1em;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      max-width: 250px;
+    }
+    .product-card img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    /* Cart Styles */
+    .cart {
+      padding: 2em;
+      background: var(--secondary-color);
+      border-top: 6px dotted var(--main-color);
+    }
+    .cart h2 { font-family: 'Pacifico', cursive; }
+    .cart-items { margin-top: 1em; }
+    .cart-items div {
+      display: flex;
+      justify-content: space-between;
+      margin: 0.5em 0;
+    }
+    .cart-total { font-weight: bold; margin-top: 1em; }
+
+    .contact {
+      padding: 4em 2em;
+      background: #fff0f6;
+      text-align: center;
+    }
+    footer {
+      text-align: center;
+      padding: 2em;
+      background-color: var(--main-color);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="bakery-logo.png" alt="Dolcera Logo" class="logo-img">
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Menu</a></li>
+      <li><a href="#cart">Cart</a></li>
+      <li><a href="#contact">Checkout</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <h2>Welcome to Dolcera</h2>
+  <p>Gluten-free, lactose-free & diabetic-friendly bakery.</p>
+  <button class="btn" onclick="document.getElementById('products').scrollIntoView()">Explore Menu</button>
+</section>
+
+<section id="products" class="products">
+  <h2>Our Collection</h2>
+  <div class="product-gallery">
+    <div class="product-card">
+      <img src="cake1.jpg" alt="Cake">
+      <h3>Gluten-free Cake</h3>
+      <p>$20</p>
+      <button class="btn" onclick="addToCart('Gluten-free Cake', 20)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="cookies.jpg" alt="Cookies">
+      <h3>Sugar-free Cookies</h3>
+      <p>$10</p>
+      <button class="btn" onclick="addToCart('Sugar-free Cookies', 10)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="cupcakes.jpg" alt="Cupcakes">
+      <h3>Lactose-free Cupcakes</h3>
+      <p>$15</p>
+      <button class="btn" onclick="addToCart('Lactose-free Cupcakes', 15)">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<section id="cart" class="cart">
+  <h2>Your Cart</h2>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-total" id="cart-total">Total: $0</div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Checkout</h2>
+  <form id="form">
+    <label>Name</label>
+    <input type="text" name="name" required>
+    <label>Address</label>
+    <input type="text" name="address" required>
+    <label>Phone</label>
+    <input type="text" name="phone" required>
+
+    <!-- Hidden fields for cart + total -->
+    <input type="hidden" name="order_details" id="order_details">
+    <input type="hidden" name="order_total" id="order_total">
+
+    <input type="submit" id="button" value="Place Order" class="btn">
+  </form>
+</section>
+
+<footer>
+  <p>&copy; 2025/2026 Dolcera Bakery</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+  function addToCart(name, price) {
+    const item = cart.find(i => i.name === name);
+    if(item) {
+      item.qty++;
+    } else {
+      cart.push({ name, price, qty: 1 });
+    }
+    saveCart();
+    renderCart();
+  }
+
+  function saveCart() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+  }
+
+  function renderCart() {
+    const cartItems = document.getElementById('cart-items');
+    cartItems.innerHTML = '';
+    let total = 0;
+    let details = "";
+    cart.forEach(item => {
+      total += item.price * item.qty;
+      cartItems.innerHTML += `<div>${item.name} (x${item.qty}) <strong>$${item.price*item.qty}</strong></div>`;
+      details += `${item.name} (x${item.qty}) - $${item.price*item.qty}\n`;
+    });
+    document.getElementById('cart-total').innerText = "Total: $" + total;
+    document.getElementById('order_details').value = details;
+    document.getElementById('order_total').value = "$" + total;
+  }
+
+  renderCart();
+
+  // EmailJS
+  (function() {
+    emailjs.init("IWSGmjDh9RWMvFQ9Z"); // ⚠️ Replace with your EmailJS public key
+  })();
+
+  const btn = document.getElementById('button');
+  document.getElementById('form').addEventListener('submit', function(event) {
+    event.preventDefault();
+    btn.value = 'Sending...';
+
+    emailjs.sendForm('service_x9zlshl', 'template_qo22kqc', this)
+      .then(() => {
+        btn.value = 'Place Order';
+        alert('Order placed successfully! 🎉');
+        cart = [];
+        saveCart();
+        renderCart();
+        this.reset();
+      }, (err) => {
+        btn.value = 'Place Order';
+        alert(JSON.stringify(err));
+      });
+  });
+</script>
+
+</body>
+</html>
